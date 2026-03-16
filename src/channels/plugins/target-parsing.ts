@@ -1,8 +1,8 @@
-import { parseDiscordTarget } from "../../../extensions/discord/src/targets.js";
-import { parseTelegramTarget } from "../../../extensions/telegram/src/targets.js";
 import type { ChatType } from "../chat-type.js";
 import { normalizeChatChannelId } from "../registry.js";
 import { getChannelPlugin, normalizeChannelId } from "./registry.js";
+
+// Phase 1 refactor: social channel-specific target parsers removed.
 
 export type ParsedChannelExplicitTarget = {
   to: string;
@@ -17,24 +17,6 @@ function parseWithPlugin(
   const channel = normalizeChatChannelId(rawChannel) ?? normalizeChannelId(rawChannel);
   if (!channel) {
     return null;
-  }
-  if (channel === "telegram") {
-    const target = parseTelegramTarget(rawTarget);
-    return {
-      to: target.chatId,
-      ...(target.messageThreadId != null ? { threadId: target.messageThreadId } : {}),
-      ...(target.chatType === "unknown" ? {} : { chatType: target.chatType }),
-    };
-  }
-  if (channel === "discord") {
-    const target = parseDiscordTarget(rawTarget, { defaultKind: "channel" });
-    if (!target) {
-      return null;
-    }
-    return {
-      to: target.id,
-      chatType: target.kind === "user" ? "direct" : "channel",
-    };
   }
   return getChannelPlugin(channel)?.messaging?.parseExplicitTarget?.({ raw: rawTarget }) ?? null;
 }

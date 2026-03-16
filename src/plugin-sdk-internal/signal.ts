@@ -1,38 +1,14 @@
+// Phase 1 refactor: Signal channel removed. Stub file.
 export type { ChannelMessageActionAdapter } from "../channels/plugins/types.js";
-export type { ResolvedSignalAccount } from "../../extensions/signal/src/accounts.js";
-export type { SignalAccountConfig } from "../config/types.js";
+export type ResolvedSignalAccount = Record<string, unknown>;
+export type SignalAccountConfig = Record<string, unknown>;
 export * from "../plugin-sdk/channel-plugin-common.js";
-export {
-  listEnabledSignalAccounts,
-  listSignalAccountIds,
-  resolveDefaultSignalAccountId,
-  resolveSignalAccount,
-} from "../../extensions/signal/src/accounts.js";
-export { resolveSignalReactionLevel } from "../../extensions/signal/src/reaction-level.js";
-export {
-  removeReactionSignal,
-  sendReactionSignal,
-} from "../../extensions/signal/src/send-reactions.js";
-export { sendMessageSignal } from "../../extensions/signal/src/send.js";
-export {
-  looksLikeSignalTargetId,
-  normalizeSignalMessagingTarget,
-} from "../channels/plugins/normalize/signal.js";
-
-export {
-  resolveAllowlistProviderRuntimeGroupPolicy,
-  resolveDefaultGroupPolicy,
-} from "../config/runtime-group-policy.js";
-export { signalSetupWizard } from "../../extensions/signal/src/setup-surface.js";
-export { signalSetupAdapter } from "../../extensions/signal/src/setup-core.js";
-export { SignalConfigSchema } from "../config/zod-schema.providers-core.js";
-
-export { normalizeE164 } from "../utils.js";
-export { resolveChannelMediaMaxBytes } from "../channels/plugins/media-limits.js";
-
-export {
-  buildBaseAccountStatusSnapshot,
-  buildBaseChannelStatusSummary,
-  collectStatusIssuesFromLastError,
-  createDefaultChannelRuntimeState,
-} from "../plugin-sdk/status-helpers.js";
+export function listEnabledSignalAccounts(): unknown[] { return []; }
+export function listSignalAccountIds(): string[] { return []; }
+export function resolveDefaultSignalAccountId(): null { return null; }
+export function resolveSignalAccount(): null { return null; }
+export function resolveSignalReactionLevel(): null { return null; }
+export async function removeReactionSignal(): Promise<never> { throw new Error("Signal removed in Phase 1"); }
+export async function sendReactionSignal(): Promise<never> { throw new Error("Signal removed in Phase 1"); }
+export async function sendMessageSignal(): Promise<never> { throw new Error("Signal removed in Phase 1"); }
+export const SignalConfigSchema: unknown = null;
