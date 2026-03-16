@@ -1,5 +1,6 @@
 import { Type } from "@sinclair/typebox";
-import { BLUEBUBBLES_GROUP_ACTIONS } from "../../channels/plugins/bluebubbles-actions.js";
+// Phase 1: BlueBubbles removed
+const BLUEBUBBLES_GROUP_ACTIONS = new Set<string>(); // stub
 import { listChannelPlugins } from "../../channels/plugins/index.js";
 import {
   channelSupportsMessageCapability,

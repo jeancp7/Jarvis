@@ -120,17 +120,6 @@ function buildCoreDistEntries(): Record<string, string> {
     "cli/daemon-cli": "src/cli/daemon-cli.ts",
     "infra/warning-filter": "src/infra/warning-filter.ts",
     extensionAPI: "src/extensionAPI.ts",
-    // Keep sync lazy-runtime channel modules as concrete dist files.
-    "channels/plugins/agent-tools/whatsapp-login":
-      "src/channels/plugins/agent-tools/whatsapp-login.ts",
-    "channels/plugins/actions/discord": "src/channels/plugins/actions/discord.ts",
-    "channels/plugins/actions/signal": "src/channels/plugins/actions/signal.ts",
-    "channels/plugins/actions/telegram": "src/channels/plugins/actions/telegram.ts",
-    "telegram/audit": "extensions/telegram/src/audit.ts",
-    "telegram/token": "extensions/telegram/src/token.ts",
-    "line/accounts": "src/line/accounts.ts",
-    "line/send": "src/line/send.ts",
-    "line/template-messages": "src/line/template-messages.ts",
   };
 }
 

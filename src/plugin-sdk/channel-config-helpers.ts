@@ -3,7 +3,6 @@ import {
   setAccountEnabledInConfigSection,
 } from "../channels/plugins/config-helpers.js";
 import { buildAccountScopedDmSecurityPolicy } from "../channels/plugins/helpers.js";
-import { normalizeWhatsAppAllowFromEntries } from "../channels/plugins/normalize/whatsapp.js";
 import { getChannelPlugin } from "../channels/plugins/registry.js";
 import type { ChannelConfigAdapter } from "../channels/plugins/types.adapters.js";
 import type { OpenClawConfig } from "../config/config.js";
@@ -149,53 +148,4 @@ export function createScopedDmSecurityResolver<
     });
 }
 
-/** Read the effective WhatsApp allowlist through the active plugin contract. */
-export function resolveWhatsAppConfigAllowFrom(params: {
-  cfg: OpenClawConfig;
-  accountId?: string | null;
-}): string[] {
-  const account = getChannelPlugin("whatsapp")?.config.resolveAccount(params.cfg, params.accountId);
-  return account && typeof account === "object" && Array.isArray(account.allowFrom)
-    ? account.allowFrom.map(String)
-    : [];
-}
-
-/** Format WhatsApp allowlist entries with the same normalization used by the channel plugin. */
-export function formatWhatsAppConfigAllowFromEntries(allowFrom: Array<string | number>): string[] {
-  return normalizeWhatsAppAllowFromEntries(allowFrom);
-}
-
-/** Resolve the effective WhatsApp default recipient after account and root config fallback. */
-export function resolveWhatsAppConfigDefaultTo(params: {
-  cfg: OpenClawConfig;
-  accountId?: string | null;
-}): string | undefined {
-  const root = params.cfg.channels?.whatsapp;
-  const normalized = normalizeAccountId(params.accountId);
-  const account = root?.accounts?.[normalized];
-  return (account?.defaultTo ?? root?.defaultTo)?.trim() || undefined;
-}
-
-/** Read iMessage allowlist entries from the active plugin's resolved account view. */
-export function resolveIMessageConfigAllowFrom(params: {
-  cfg: OpenClawConfig;
-  accountId?: string | null;
-}): string[] {
-  const account = getChannelPlugin("imessage")?.config.resolveAccount(params.cfg, params.accountId);
-  if (!account || typeof account !== "object" || !("config" in account)) {
-    return [];
-  }
-  return mapAllowFromEntries(account.config.allowFrom);
-}
-
-/** Resolve the effective iMessage default recipient from the plugin-resolved account config. */
-export function resolveIMessageConfigDefaultTo(params: {
-  cfg: OpenClawConfig;
-  accountId?: string | null;
-}): string | undefined {
-  const account = getChannelPlugin("imessage")?.config.resolveAccount(params.cfg, params.accountId);
-  if (!account || typeof account !== "object" || !("config" in account)) {
-    return undefined;
-  }
-  return resolveOptionalConfigString(account.config.defaultTo);
-}
+// Phase 1: WhatsApp and iMessage channel-specific helpers removed
