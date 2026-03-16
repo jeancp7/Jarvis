@@ -152,13 +152,13 @@ export async function resolveDeliveryTarget(
   let allowFromOverride: string[] | undefined;
   if (channel === "whatsapp") {
     const resolvedAccountId = normalizeAccountId(accountId);
-    const configuredAllowFromRaw =
+    const configuredAllowFromRaw: unknown[] =
       resolveWhatsAppAccount({ cfg, accountId: resolvedAccountId }).allowFrom ?? [];
     const configuredAllowFrom = configuredAllowFromRaw
-      .map((entry) => String(entry).trim())
-      .filter((entry) => entry && entry !== "*")
-      .map((entry) => normalizeWhatsAppTarget(entry))
-      .filter((entry): entry is string => Boolean(entry));
+      .map((entry: unknown) => String(entry).trim())
+      .filter((entry: string) => entry && entry !== "*")
+      .map((entry: string) => normalizeWhatsAppTarget(entry))
+      .filter((entry: string | null): entry is string => Boolean(entry));
     const storeAllowFrom = readChannelAllowFromStoreSync("whatsapp", process.env, resolvedAccountId)
       .map((entry) => normalizeWhatsAppTarget(entry))
       .filter((entry): entry is string => Boolean(entry));

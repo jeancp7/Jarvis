@@ -8,6 +8,7 @@ export type OutboundMediaLoadOptions = {
   maxBytes?: number;
   localRoots?: readonly string[];
   optimizeImages?: boolean;
+  [key: string]: unknown;
 };
 
 export function resolveOutboundMediaLocalRoots(

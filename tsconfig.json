@@ -12,6 +12,7 @@
     "noEmit": true,
     "noEmitOnError": true,
     "outDir": "dist",
+    "rootDir": ".",
     "resolveJsonModule": true,
     "skipLibCheck": true,
     "strict": true,

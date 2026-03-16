@@ -52,3 +52,13 @@ function normalizeTrimmedSet(
 }
 
 // Phase 1: Social channel directory functions (Slack, Discord, Telegram, WhatsApp) removed
+
+// Phase 1: Social channel directory stubs (functions removed with social channels)
+export function listDiscordDirectoryGroupsFromConfig(): unknown[] { return []; }
+export function listDiscordDirectoryPeersFromConfig(): unknown[] { return []; }
+export function listSlackDirectoryGroupsFromConfig(): unknown[] { return []; }
+export function listSlackDirectoryPeersFromConfig(): unknown[] { return []; }
+export function listTelegramDirectoryGroupsFromConfig(): unknown[] { return []; }
+export function listTelegramDirectoryPeersFromConfig(): unknown[] { return []; }
+export function listWhatsAppDirectoryGroupsFromConfig(): unknown[] { return []; }
+export function listWhatsAppDirectoryPeersFromConfig(): unknown[] { return []; }

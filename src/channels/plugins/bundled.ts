@@ -23,4 +23,9 @@ export function requireBundledChannelPlugin(id: ChannelId): ChannelPlugin {
   return plugin;
 }
 
-export const bundledChannelRuntimeSetters = {};
+// Phase 1: stub setters for removed channel runtimes
+export const bundledChannelRuntimeSetters: Record<string, (runtime: unknown) => void> = {
+  setTelegramRuntime: (_runtime: unknown) => {},
+  setDiscordRuntime: (_runtime: unknown) => {},
+  setLineRuntime: (_runtime: unknown) => {},
+};

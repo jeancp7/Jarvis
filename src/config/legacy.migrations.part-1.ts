@@ -5,6 +5,14 @@ import {
   type LegacyConfigMigration,
   mergeMissing,
 } from "./legacy.shared.js";
+import {
+  formatSlackStreamModeMigrationMessage,
+  formatSlackStreamingBooleanMigrationMessage,
+  resolveDiscordPreviewStreamMode,
+  resolveSlackNativeStreaming,
+  resolveSlackStreamingMode,
+  resolveTelegramPreviewStreamMode,
+} from "./discord-preview-streaming.js";
 
 function migrateBindings(
   raw: Record<string, unknown>,

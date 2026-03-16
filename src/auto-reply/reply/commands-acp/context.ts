@@ -1,8 +1,25 @@
-import { normalizeConversationText } from "../../../acp/conversation-id.js";
+import {
+  normalizeConversationText,
+  parseTelegramChatIdFromTarget,
+  buildTelegramTopicConversationId,
+} from "../../../acp/conversation-id.js";
 import { resolveConversationIdFromTargets } from "../../../infra/outbound/conversation-id.js";
 import { getSessionBindingService } from "../../../infra/outbound/session-binding-service.js";
 import { parseAgentSessionKey } from "../../../routing/session-key.js";
+import { parseDiscordParentChannelFromSessionKey } from "../discord-parent-channel.js";
+import { resolveTelegramConversationId } from "../telegram-context.js";
+import { DISCORD_THREAD_BINDING_CHANNEL } from "../../../channels/thread-bindings-policy.js";
 import type { HandleCommandsParams } from "../commands-types.js";
+
+// Phase 1: Feishu stub — buildFeishuConversationId not yet implemented
+function buildFeishuConversationId(_params: {
+  chatId?: string;
+  scope?: string;
+  topicId?: string;
+  senderOpenId?: string;
+}): string {
+  return "";
+}
 
 function parseFeishuTargetId(raw: unknown): string | undefined {
   const target = normalizeConversationText(raw);

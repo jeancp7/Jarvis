@@ -4,10 +4,10 @@ import type { ChannelId } from "./plugins/types.js";
 
 // Phase 1 refactor: social messaging channels removed.
 // The CHAT_CHANNEL_ORDER now only contains the web channel for the Jarvis conversational assistant.
-export const CHAT_CHANNEL_ORDER = [] as const;
+export const CHAT_CHANNEL_ORDER: string[] = [];
 
-export type ChatChannelId = never;
-export const CHANNEL_IDS = [...CHAT_CHANNEL_ORDER] as const;
+export type ChatChannelId = string;
+export const CHANNEL_IDS: string[] = [...CHAT_CHANNEL_ORDER];
 export type ChatChannelMeta = ChannelMeta;
 
 export const CHAT_CHANNEL_ALIASES: Record<string, ChatChannelId> = {};

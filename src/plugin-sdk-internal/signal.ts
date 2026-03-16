@@ -7,7 +7,7 @@ export function listEnabledSignalAccounts(): unknown[] { return []; }
 export function listSignalAccountIds(): string[] { return []; }
 export function resolveDefaultSignalAccountId(): null { return null; }
 export function resolveSignalAccount(): null { return null; }
-export function resolveSignalReactionLevel(): null { return null; }
+export function resolveSignalReactionLevel(_params?: unknown): { agentReactionGuidance?: "minimal" | "extensive" } { return {}; }
 export async function removeReactionSignal(): Promise<never> { throw new Error("Signal removed in Phase 1"); }
 export async function sendReactionSignal(): Promise<never> { throw new Error("Signal removed in Phase 1"); }
 export async function sendMessageSignal(): Promise<never> { throw new Error("Signal removed in Phase 1"); }

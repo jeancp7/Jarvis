@@ -48,25 +48,6 @@ import {
   updateLastRoute,
 } from "../../config/sessions.js";
 import { getChannelActivity, recordChannelActivity } from "../../infra/channel-activity.js";
-import {
-  listLineAccountIds,
-  normalizeAccountId as normalizeLineAccountId,
-  resolveDefaultLineAccountId,
-  resolveLineAccount,
-} from "../../line/accounts.js";
-import { monitorLineProvider } from "../../line/monitor.js";
-import { probeLineBot } from "../../line/probe.js";
-import {
-  createQuickReplyItems,
-  pushFlexMessage,
-  pushLocationMessage,
-  pushMessageLine,
-  pushMessagesLine,
-  pushTemplateMessage,
-  pushTextMessageWithQuickReplies,
-  sendMessageLine,
-} from "../../line/send.js";
-import { buildTemplateMessageFromPayload } from "../../line/template-messages.js";
 import { convertMarkdownTables } from "../../markdown/tables.js";
 import { fetchRemoteMedia } from "../../media/fetch.js";
 import { saveMediaBuffer } from "../../media/store.js";
@@ -76,13 +57,147 @@ import {
   upsertChannelPairingRequest,
 } from "../../pairing/pairing-store.js";
 import { buildAgentSessionKey, resolveAgentRoute } from "../../routing/resolve-route.js";
-import { createRuntimeDiscord } from "./runtime-discord.js";
-import { createRuntimeIMessage } from "./runtime-imessage.js";
-import { createRuntimeSignal } from "./runtime-signal.js";
 import { createRuntimeSlack } from "./runtime-slack.js";
-import { createRuntimeTelegram } from "./runtime-telegram.js";
-import { createRuntimeWhatsApp } from "./runtime-whatsapp.js";
 import type { PluginRuntime } from "./types.js";
+
+// Phase 1: Social channel runtimes removed — stub factories
+function createRuntimeDiscord(): PluginRuntime["channel"]["discord"] {
+  const stub = (..._args: any[]): never => { throw new Error("Discord removed in Phase 1"); };
+  const asyncStub = async (..._args: any[]): Promise<never> => { throw new Error("Discord removed in Phase 1"); };
+  const syncArrayStub = (..._args: any[]): never[] => { return []; };
+  return {
+    messageActions: [],
+    auditChannelPermissions: asyncStub,
+    listDirectoryGroupsLive: asyncStub,
+    listDirectoryPeersLive: asyncStub,
+    probeDiscord: asyncStub,
+    resolveChannelAllowlist: asyncStub,
+    resolveUserAllowlist: asyncStub,
+    sendComponentMessage: asyncStub,
+    sendMessageDiscord: asyncStub,
+    sendPollDiscord: asyncStub,
+    monitorDiscordProvider: asyncStub,
+    threadBindings: {
+      getManager: stub,
+      resolveIdleTimeoutMs: stub,
+      resolveInactivityExpiresAt: stub,
+      resolveMaxAgeMs: stub,
+      resolveMaxAgeExpiresAt: stub,
+      setIdleTimeoutBySessionKey: syncArrayStub,
+      setMaxAgeBySessionKey: syncArrayStub,
+      unbindBySessionKey: asyncStub,
+    },
+    typing: {
+      pulse: asyncStub,
+      start: async (_params) => { throw new Error("Discord removed in Phase 1"); },
+    },
+    conversationActions: {
+      editMessage: asyncStub,
+      deleteMessage: asyncStub,
+      pinMessage: asyncStub,
+      unpinMessage: asyncStub,
+      createThread: asyncStub,
+      editChannel: asyncStub,
+    },
+  };
+}
+
+function createRuntimeTelegram(): PluginRuntime["channel"]["telegram"] {
+  const stub = (..._args: any[]): never => { throw new Error("Telegram removed in Phase 1"); };
+  const asyncStub = async (..._args: any[]): Promise<never> => { throw new Error("Telegram removed in Phase 1"); };
+  const syncArrayStub = (..._args: any[]): never[] => { return []; };
+  return {
+    auditGroupMembership: asyncStub,
+    collectUnmentionedGroupIds: stub,
+    probeTelegram: asyncStub,
+    resolveTelegramToken: stub,
+    sendMessageTelegram: asyncStub,
+    sendPollTelegram: asyncStub,
+    monitorTelegramProvider: asyncStub,
+    messageActions: [],
+    threadBindings: {
+      setIdleTimeoutBySessionKey: syncArrayStub,
+      setMaxAgeBySessionKey: syncArrayStub,
+    },
+    typing: {
+      pulse: asyncStub,
+      start: async (_params) => { throw new Error("Telegram removed in Phase 1"); },
+    },
+    conversationActions: {
+      editMessage: asyncStub,
+      editReplyMarkup: asyncStub,
+      clearReplyMarkup: async (_chatId, _messageId, _opts) => { throw new Error("Telegram removed in Phase 1"); },
+      deleteMessage: asyncStub,
+      renameTopic: asyncStub,
+      pinMessage: asyncStub,
+      unpinMessage: asyncStub,
+    },
+  };
+}
+
+function createRuntimeSignal(): PluginRuntime["channel"]["signal"] {
+  const stub = (..._args: any[]): never => { throw new Error("Signal removed in Phase 1"); };
+  const asyncStub = async (..._args: any[]): Promise<never> => { throw new Error("Signal removed in Phase 1"); };
+  return {
+    probeSignal: asyncStub,
+    sendMessageSignal: asyncStub,
+    monitorSignalProvider: asyncStub,
+    messageActions: [],
+  };
+}
+
+function createRuntimeIMessage(): PluginRuntime["channel"]["imessage"] {
+  const asyncStub = async (..._args: any[]): Promise<never> => { throw new Error("iMessage removed in Phase 1"); };
+  return {
+    monitorIMessageProvider: asyncStub,
+    probeIMessage: asyncStub,
+    sendMessageIMessage: asyncStub,
+  };
+}
+
+function createRuntimeWhatsApp(): PluginRuntime["channel"]["whatsapp"] {
+  const stub = (..._args: any[]): never => { throw new Error("WhatsApp removed in Phase 1"); };
+  const asyncStub = async (..._args: any[]): Promise<never> => { throw new Error("WhatsApp removed in Phase 1"); };
+  return {
+    getActiveWebListener: stub,
+    getWebAuthAgeMs: asyncStub,
+    logoutWeb: asyncStub,
+    logWebSelfId: asyncStub,
+    readWebSelfId: asyncStub,
+    webAuthExists: asyncStub,
+    sendMessageWhatsApp: asyncStub,
+    sendPollWhatsApp: asyncStub,
+    loginWeb: asyncStub,
+    startWebLoginWithQr: asyncStub,
+    waitForWebLogin: asyncStub,
+    monitorWebChannel: asyncStub,
+    handleWhatsAppAction: asyncStub,
+    createLoginTool: stub,
+  };
+}
+
+// Phase 1: Line removed — stub
+function createRuntimeLine(): PluginRuntime["channel"]["line"] {
+  const stub = (..._args: any[]): never => { throw new Error("Line removed in Phase 1"); };
+  const asyncStub = async (..._args: any[]): Promise<never> => { throw new Error("Line removed in Phase 1"); };
+  return {
+    listLineAccountIds: () => [],
+    resolveDefaultLineAccountId: () => null,
+    resolveLineAccount: () => null,
+    normalizeAccountId: (id: string) => id,
+    probeLineBot: asyncStub,
+    sendMessageLine: asyncStub,
+    pushMessageLine: asyncStub,
+    pushMessagesLine: asyncStub,
+    pushFlexMessage: asyncStub,
+    pushTemplateMessage: asyncStub,
+    pushLocationMessage: asyncStub,
+    pushTextMessageWithQuickReplies: asyncStub,
+    createQuickReplyItems: stub,
+    buildTemplateMessageFromPayload: stub,
+    monitorLineProvider: asyncStub,
+  };
+}
 
 function defineCachedValue<T extends object, K extends PropertyKey>(
   target: T,
@@ -187,23 +302,7 @@ export function createRuntimeChannel(): PluginRuntime["channel"] {
       shouldComputeCommandAuthorized,
       shouldHandleTextCommands,
     },
-    line: {
-      listLineAccountIds,
-      resolveDefaultLineAccountId,
-      resolveLineAccount,
-      normalizeAccountId: normalizeLineAccountId,
-      probeLineBot,
-      sendMessageLine,
-      pushMessageLine,
-      pushMessagesLine,
-      pushFlexMessage,
-      pushTemplateMessage,
-      pushLocationMessage,
-      pushTextMessageWithQuickReplies,
-      createQuickReplyItems,
-      buildTemplateMessageFromPayload,
-      monitorLineProvider,
-    },
+    line: createRuntimeLine(),
   } satisfies Omit<
     PluginRuntime["channel"],
     "discord" | "slack" | "telegram" | "signal" | "imessage" | "whatsapp"

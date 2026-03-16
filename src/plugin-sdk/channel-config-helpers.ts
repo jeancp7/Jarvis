@@ -149,3 +149,10 @@ export function createScopedDmSecurityResolver<
 }
 
 // Phase 1: WhatsApp and iMessage channel-specific helpers removed
+
+// Phase 1: Social channel config helpers removed — stubs
+export function formatWhatsAppConfigAllowFromEntries(): string[] { return []; }
+export function resolveIMessageConfigAllowFrom(): unknown[] { return []; }
+export function resolveIMessageConfigDefaultTo(): null { return null; }
+export function resolveWhatsAppConfigAllowFrom(): unknown[] { return []; }
+export function resolveWhatsAppConfigDefaultTo(): null { return null; }

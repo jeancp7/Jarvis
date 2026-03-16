@@ -13,6 +13,37 @@ type UpsertChannelPairingRequestForAccount = (
   params: Omit<Parameters<UpsertChannelPairingRequest>[0], "accountId"> & { accountId: string },
 ) => ReturnType<UpsertChannelPairingRequest>;
 
+// Phase 1: stub types for removed social channel extensions
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type _AnyFn = (...args: any[]) => any;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type _AsyncAnyFn = (...args: any[]) => Promise<any>;
+
+// Stub manager shape for Discord thread bindings
+type _DiscordThreadBinding = {
+  boundBy?: string;
+  targetSessionKey: string;
+  boundAt?: number;
+  lastActivityAt?: number;
+  idleTimeoutMs?: number;
+  maxAgeMs?: number;
+  [key: string]: unknown;
+};
+type _DiscordBindingManager = {
+  getByThreadId: (threadId: string) => _DiscordThreadBinding | undefined;
+  getIdleTimeoutMs: () => number;
+  getMaxAgeMs: () => number;
+  [key: string]: unknown;
+};
+
+// Stub shape for lifecycle binding results
+type _LifecycleBindingResult = Array<{
+  boundAt: number;
+  lastActivityAt: number;
+  idleTimeoutMs?: number;
+  maxAgeMs?: number;
+}>;
+
 export type PluginRuntimeChannel = {
   text: {
     chunkByNewline: typeof import("../../auto-reply/chunk.js").chunkByNewline;
@@ -86,30 +117,31 @@ export type PluginRuntimeChannel = {
     shouldComputeCommandAuthorized: typeof import("../../auto-reply/command-detection.js").shouldComputeCommandAuthorized;
     shouldHandleTextCommands: typeof import("../../auto-reply/commands-registry.js").shouldHandleTextCommands;
   };
+  // Phase 1: Discord removed — stub types only
   discord: {
-    messageActions: typeof import("../../../extensions/discord/src/channel-actions.js").discordMessageActions;
-    auditChannelPermissions: typeof import("../../../extensions/discord/src/audit.js").auditDiscordChannelPermissions;
-    listDirectoryGroupsLive: typeof import("../../../extensions/discord/src/directory-live.js").listDiscordDirectoryGroupsLive;
-    listDirectoryPeersLive: typeof import("../../../extensions/discord/src/directory-live.js").listDiscordDirectoryPeersLive;
-    probeDiscord: typeof import("../../../extensions/discord/src/probe.js").probeDiscord;
-    resolveChannelAllowlist: typeof import("../../../extensions/discord/src/resolve-channels.js").resolveDiscordChannelAllowlist;
-    resolveUserAllowlist: typeof import("../../../extensions/discord/src/resolve-users.js").resolveDiscordUserAllowlist;
-    sendComponentMessage: typeof import("../../../extensions/discord/src/send.js").sendDiscordComponentMessage;
-    sendMessageDiscord: typeof import("../../../extensions/discord/src/send.js").sendMessageDiscord;
-    sendPollDiscord: typeof import("../../../extensions/discord/src/send.js").sendPollDiscord;
-    monitorDiscordProvider: typeof import("../../../extensions/discord/src/monitor.js").monitorDiscordProvider;
+    messageActions: unknown[];
+    auditChannelPermissions: _AsyncAnyFn;
+    listDirectoryGroupsLive: _AsyncAnyFn;
+    listDirectoryPeersLive: _AsyncAnyFn;
+    probeDiscord: _AsyncAnyFn;
+    resolveChannelAllowlist: _AsyncAnyFn;
+    resolveUserAllowlist: _AsyncAnyFn;
+    sendComponentMessage: _AsyncAnyFn;
+    sendMessageDiscord: _AsyncAnyFn;
+    sendPollDiscord: _AsyncAnyFn;
+    monitorDiscordProvider: _AsyncAnyFn;
     threadBindings: {
-      getManager: typeof import("../../../extensions/discord/src/monitor/thread-bindings.js").getThreadBindingManager;
-      resolveIdleTimeoutMs: typeof import("../../../extensions/discord/src/monitor/thread-bindings.js").resolveThreadBindingIdleTimeoutMs;
-      resolveInactivityExpiresAt: typeof import("../../../extensions/discord/src/monitor/thread-bindings.js").resolveThreadBindingInactivityExpiresAt;
-      resolveMaxAgeMs: typeof import("../../../extensions/discord/src/monitor/thread-bindings.js").resolveThreadBindingMaxAgeMs;
-      resolveMaxAgeExpiresAt: typeof import("../../../extensions/discord/src/monitor/thread-bindings.js").resolveThreadBindingMaxAgeExpiresAt;
-      setIdleTimeoutBySessionKey: typeof import("../../../extensions/discord/src/monitor/thread-bindings.js").setThreadBindingIdleTimeoutBySessionKey;
-      setMaxAgeBySessionKey: typeof import("../../../extensions/discord/src/monitor/thread-bindings.js").setThreadBindingMaxAgeBySessionKey;
-      unbindBySessionKey: typeof import("../../../extensions/discord/src/monitor/thread-bindings.js").unbindThreadBindingsBySessionKey;
+      getManager: (accountId: string) => _DiscordBindingManager | null;
+      resolveIdleTimeoutMs: (params: { record: unknown; defaultIdleTimeoutMs: number }) => number;
+      resolveInactivityExpiresAt: (params: { record: unknown; defaultIdleTimeoutMs: number }) => number | undefined;
+      resolveMaxAgeMs: (params: { record: unknown; defaultMaxAgeMs: number }) => number;
+      resolveMaxAgeExpiresAt: (params: { record: unknown; defaultMaxAgeMs: number }) => number | undefined;
+      setIdleTimeoutBySessionKey: (params: { targetSessionKey: string; accountId: string; idleTimeoutMs: number }) => _LifecycleBindingResult;
+      setMaxAgeBySessionKey: (params: { targetSessionKey: string; accountId: string; maxAgeMs: number }) => _LifecycleBindingResult;
+      unbindBySessionKey: _AsyncAnyFn;
     };
     typing: {
-      pulse: typeof import("../../../extensions/discord/src/send.js").sendTypingDiscord;
+      pulse: _AsyncAnyFn;
       start: (params: {
         channelId: string;
         accountId?: string;
@@ -121,39 +153,41 @@ export type PluginRuntimeChannel = {
       }>;
     };
     conversationActions: {
-      editMessage: typeof import("../../../extensions/discord/src/send.js").editMessageDiscord;
-      deleteMessage: typeof import("../../../extensions/discord/src/send.js").deleteMessageDiscord;
-      pinMessage: typeof import("../../../extensions/discord/src/send.js").pinMessageDiscord;
-      unpinMessage: typeof import("../../../extensions/discord/src/send.js").unpinMessageDiscord;
-      createThread: typeof import("../../../extensions/discord/src/send.js").createThreadDiscord;
-      editChannel: typeof import("../../../extensions/discord/src/send.js").editChannelDiscord;
+      editMessage: _AsyncAnyFn;
+      deleteMessage: _AsyncAnyFn;
+      pinMessage: _AsyncAnyFn;
+      unpinMessage: _AsyncAnyFn;
+      createThread: _AsyncAnyFn;
+      editChannel: _AsyncAnyFn;
     };
   };
+  // Phase 1: Slack removed — stub types only
   slack: {
-    listDirectoryGroupsLive: typeof import("../../../extensions/slack/src/directory-live.js").listSlackDirectoryGroupsLive;
-    listDirectoryPeersLive: typeof import("../../../extensions/slack/src/directory-live.js").listSlackDirectoryPeersLive;
-    probeSlack: typeof import("../../../extensions/slack/src/probe.js").probeSlack;
-    resolveChannelAllowlist: typeof import("../../../extensions/slack/src/resolve-channels.js").resolveSlackChannelAllowlist;
-    resolveUserAllowlist: typeof import("../../../extensions/slack/src/resolve-users.js").resolveSlackUserAllowlist;
-    sendMessageSlack: typeof import("../../../extensions/slack/src/send.js").sendMessageSlack;
-    monitorSlackProvider: typeof import("../../../extensions/slack/src/index.js").monitorSlackProvider;
-    handleSlackAction: typeof import("../../agents/tools/slack-actions.js").handleSlackAction;
+    listDirectoryGroupsLive: _AsyncAnyFn;
+    listDirectoryPeersLive: _AsyncAnyFn;
+    probeSlack: _AsyncAnyFn;
+    resolveChannelAllowlist: _AsyncAnyFn;
+    resolveUserAllowlist: _AsyncAnyFn;
+    sendMessageSlack: _AsyncAnyFn;
+    monitorSlackProvider: _AsyncAnyFn;
+    handleSlackAction: _AsyncAnyFn;
   };
+  // Phase 1: Telegram removed — stub types only
   telegram: {
-    auditGroupMembership: typeof import("../../../extensions/telegram/src/audit.js").auditTelegramGroupMembership;
-    collectUnmentionedGroupIds: typeof import("../../../extensions/telegram/src/audit.js").collectTelegramUnmentionedGroupIds;
-    probeTelegram: typeof import("../../../extensions/telegram/src/probe.js").probeTelegram;
-    resolveTelegramToken: typeof import("../../../extensions/telegram/src/token.js").resolveTelegramToken;
-    sendMessageTelegram: typeof import("../../../extensions/telegram/src/send.js").sendMessageTelegram;
-    sendPollTelegram: typeof import("../../../extensions/telegram/src/send.js").sendPollTelegram;
-    monitorTelegramProvider: typeof import("../../../extensions/telegram/src/monitor.js").monitorTelegramProvider;
-    messageActions: typeof import("../../../extensions/telegram/src/channel-actions.js").telegramMessageActions;
+    auditGroupMembership: _AsyncAnyFn;
+    collectUnmentionedGroupIds: _AnyFn;
+    probeTelegram: _AsyncAnyFn;
+    resolveTelegramToken: _AnyFn;
+    sendMessageTelegram: _AsyncAnyFn;
+    sendPollTelegram: _AsyncAnyFn;
+    monitorTelegramProvider: _AsyncAnyFn;
+    messageActions: unknown[];
     threadBindings: {
-      setIdleTimeoutBySessionKey: typeof import("../../../extensions/telegram/src/thread-bindings.js").setTelegramThreadBindingIdleTimeoutBySessionKey;
-      setMaxAgeBySessionKey: typeof import("../../../extensions/telegram/src/thread-bindings.js").setTelegramThreadBindingMaxAgeBySessionKey;
+      setIdleTimeoutBySessionKey: (params: { targetSessionKey: string; accountId: string; idleTimeoutMs: number }) => _LifecycleBindingResult;
+      setMaxAgeBySessionKey: (params: { targetSessionKey: string; accountId: string; maxAgeMs: number }) => _LifecycleBindingResult;
     };
     typing: {
-      pulse: typeof import("../../../extensions/telegram/src/send.js").sendTypingTelegram;
+      pulse: _AsyncAnyFn;
       start: (params: {
         to: string;
         accountId?: string;
@@ -166,8 +200,8 @@ export type PluginRuntimeChannel = {
       }>;
     };
     conversationActions: {
-      editMessage: typeof import("../../../extensions/telegram/src/send.js").editMessageTelegram;
-      editReplyMarkup: typeof import("../../../extensions/telegram/src/send.js").editMessageReplyMarkupTelegram;
+      editMessage: _AsyncAnyFn;
+      editReplyMarkup: _AsyncAnyFn;
       clearReplyMarkup: (
         chatIdInput: string | number,
         messageIdInput: string | number,
@@ -180,54 +214,58 @@ export type PluginRuntimeChannel = {
           cfg?: ReturnType<typeof import("../../config/config.js").loadConfig>;
         },
       ) => Promise<{ ok: true; messageId: string; chatId: string }>;
-      deleteMessage: typeof import("../../../extensions/telegram/src/send.js").deleteMessageTelegram;
-      renameTopic: typeof import("../../../extensions/telegram/src/send.js").renameForumTopicTelegram;
-      pinMessage: typeof import("../../../extensions/telegram/src/send.js").pinMessageTelegram;
-      unpinMessage: typeof import("../../../extensions/telegram/src/send.js").unpinMessageTelegram;
+      deleteMessage: _AsyncAnyFn;
+      renameTopic: _AsyncAnyFn;
+      pinMessage: _AsyncAnyFn;
+      unpinMessage: _AsyncAnyFn;
     };
   };
+  // Phase 1: Signal removed — stub types only
   signal: {
-    probeSignal: typeof import("../../../extensions/signal/src/probe.js").probeSignal;
-    sendMessageSignal: typeof import("../../../extensions/signal/src/send.js").sendMessageSignal;
-    monitorSignalProvider: typeof import("../../../extensions/signal/src/index.js").monitorSignalProvider;
-    messageActions: typeof import("../../channels/plugins/actions/signal.js").signalMessageActions;
+    probeSignal: _AsyncAnyFn;
+    sendMessageSignal: _AsyncAnyFn;
+    monitorSignalProvider: _AsyncAnyFn;
+    messageActions: unknown[];
   };
+  // Phase 1: iMessage removed — stub types only
   imessage: {
-    monitorIMessageProvider: typeof import("../../../extensions/imessage/src/monitor.js").monitorIMessageProvider;
-    probeIMessage: typeof import("../../../extensions/imessage/src/probe.js").probeIMessage;
-    sendMessageIMessage: typeof import("../../../extensions/imessage/src/send.js").sendMessageIMessage;
+    monitorIMessageProvider: _AsyncAnyFn;
+    probeIMessage: _AsyncAnyFn;
+    sendMessageIMessage: _AsyncAnyFn;
   };
+  // Phase 1: WhatsApp removed — stub types only
   whatsapp: {
-    getActiveWebListener: typeof import("../../../extensions/whatsapp/src/active-listener.js").getActiveWebListener;
-    getWebAuthAgeMs: typeof import("../../../extensions/whatsapp/src/auth-store.js").getWebAuthAgeMs;
-    logoutWeb: typeof import("../../../extensions/whatsapp/src/auth-store.js").logoutWeb;
-    logWebSelfId: typeof import("../../../extensions/whatsapp/src/auth-store.js").logWebSelfId;
-    readWebSelfId: typeof import("../../../extensions/whatsapp/src/auth-store.js").readWebSelfId;
-    webAuthExists: typeof import("../../../extensions/whatsapp/src/auth-store.js").webAuthExists;
-    sendMessageWhatsApp: typeof import("../../../extensions/whatsapp/src/send.js").sendMessageWhatsApp;
-    sendPollWhatsApp: typeof import("../../../extensions/whatsapp/src/send.js").sendPollWhatsApp;
-    loginWeb: typeof import("../../../extensions/whatsapp/src/login.js").loginWeb;
-    startWebLoginWithQr: typeof import("../../../extensions/whatsapp/src/login-qr.js").startWebLoginWithQr;
-    waitForWebLogin: typeof import("../../../extensions/whatsapp/src/login-qr.js").waitForWebLogin;
-    monitorWebChannel: typeof import("../../channels/web/index.js").monitorWebChannel;
-    handleWhatsAppAction: typeof import("../../agents/tools/whatsapp-actions.js").handleWhatsAppAction;
-    createLoginTool: typeof import("../../channels/plugins/agent-tools/whatsapp-login.js").createWhatsAppLoginTool;
+    getActiveWebListener: _AnyFn;
+    getWebAuthAgeMs: _AsyncAnyFn;
+    logoutWeb: _AsyncAnyFn;
+    logWebSelfId: _AsyncAnyFn;
+    readWebSelfId: _AsyncAnyFn;
+    webAuthExists: _AsyncAnyFn;
+    sendMessageWhatsApp: _AsyncAnyFn;
+    sendPollWhatsApp: _AsyncAnyFn;
+    loginWeb: _AsyncAnyFn;
+    startWebLoginWithQr: _AsyncAnyFn;
+    waitForWebLogin: _AsyncAnyFn;
+    monitorWebChannel: _AsyncAnyFn;
+    handleWhatsAppAction: _AsyncAnyFn;
+    createLoginTool: _AnyFn;
   };
+  // Phase 1: Line removed — stub types only
   line: {
-    listLineAccountIds: typeof import("../../line/accounts.js").listLineAccountIds;
-    resolveDefaultLineAccountId: typeof import("../../line/accounts.js").resolveDefaultLineAccountId;
-    resolveLineAccount: typeof import("../../line/accounts.js").resolveLineAccount;
-    normalizeAccountId: typeof import("../../line/accounts.js").normalizeAccountId;
-    probeLineBot: typeof import("../../line/probe.js").probeLineBot;
-    sendMessageLine: typeof import("../../line/send.js").sendMessageLine;
-    pushMessageLine: typeof import("../../line/send.js").pushMessageLine;
-    pushMessagesLine: typeof import("../../line/send.js").pushMessagesLine;
-    pushFlexMessage: typeof import("../../line/send.js").pushFlexMessage;
-    pushTemplateMessage: typeof import("../../line/send.js").pushTemplateMessage;
-    pushLocationMessage: typeof import("../../line/send.js").pushLocationMessage;
-    pushTextMessageWithQuickReplies: typeof import("../../line/send.js").pushTextMessageWithQuickReplies;
-    createQuickReplyItems: typeof import("../../line/send.js").createQuickReplyItems;
-    buildTemplateMessageFromPayload: typeof import("../../line/template-messages.js").buildTemplateMessageFromPayload;
-    monitorLineProvider: typeof import("../../line/monitor.js").monitorLineProvider;
+    listLineAccountIds: () => string[];
+    resolveDefaultLineAccountId: () => null;
+    resolveLineAccount: (_params?: unknown) => null;
+    normalizeAccountId: (id: string) => string;
+    probeLineBot: _AsyncAnyFn;
+    sendMessageLine: _AsyncAnyFn;
+    pushMessageLine: _AsyncAnyFn;
+    pushMessagesLine: _AsyncAnyFn;
+    pushFlexMessage: _AsyncAnyFn;
+    pushTemplateMessage: _AsyncAnyFn;
+    pushLocationMessage: _AsyncAnyFn;
+    pushTextMessageWithQuickReplies: _AsyncAnyFn;
+    createQuickReplyItems: _AnyFn;
+    buildTemplateMessageFromPayload: _AnyFn;
+    monitorLineProvider: _AsyncAnyFn;
   };
 };
